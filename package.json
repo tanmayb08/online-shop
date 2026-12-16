@@ -1,0 +1,21 @@
+{
+  "name": "online-shop-testing-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple online shopping website used for the Testing of Online Shopping Website mini project",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "jest --verbose",
+    "test:coverage": "jest --coverage"
+  },
+  "dependencies": {
+    "next": "^14.2.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

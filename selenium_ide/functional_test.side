@@ -1,0 +1,1307 @@
+{
+  "id": "767c0c54-8233-4bcf-a055-2de3a93c082b",
+  "version": "2.0",
+  "name": "Online Shopping - Functional Testing",
+  "url": "http://localhost:3000",
+  "tests": [
+    {
+      "id": "5bc81352-3c50-4c68-9fa5-5c3fa785a0bf",
+      "name": "FT-001 Register a new user",
+      "commands": [
+        {
+          "id": "9c5eeb25-fd99-4951-8af8-8eaea67e4097",
+          "comment": "",
+          "command": "open",
+          "target": "/register",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ab258c06-30fb-41b0-9343-3765689246ad",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4a676ac1-ec7e-4a0c-b2a9-e3b182876e06",
+          "comment": "Generates a different email on every run",
+          "command": "executeScript",
+          "target": "return 'user' + Date.now() + '@example.com'",
+          "targets": [],
+          "value": "uniqueEmail"
+        },
+        {
+          "id": "6b0d6efb-dc93-452d-b095-4438fc233641",
+          "comment": "",
+          "command": "type",
+          "target": "id=reg-name",
+          "targets": [
+            [
+              "id=reg-name",
+              "id"
+            ]
+          ],
+          "value": "Test User"
+        },
+        {
+          "id": "32e2fbd3-350f-45da-a2f9-8a0eb193580b",
+          "comment": "",
+          "command": "type",
+          "target": "id=reg-email",
+          "targets": [
+            [
+              "id=reg-email",
+              "id"
+            ]
+          ],
+          "value": "${uniqueEmail}"
+        },
+        {
+          "id": "ffd09273-2cc1-4e3d-9ff6-af0d3a89cda8",
+          "comment": "",
+          "command": "type",
+          "target": "id=reg-password",
+          "targets": [
+            [
+              "id=reg-password",
+              "id"
+            ]
+          ],
+          "value": "Strong@123"
+        },
+        {
+          "id": "0a97073f-cca3-41c6-a948-293eff30b877",
+          "comment": "",
+          "command": "type",
+          "target": "id=reg-confirm",
+          "targets": [
+            [
+              "id=reg-confirm",
+              "id"
+            ]
+          ],
+          "value": "Strong@123"
+        },
+        {
+          "id": "01c2ddd8-0c08-4ccb-a818-4e04c06ca5b9",
+          "comment": "",
+          "command": "click",
+          "target": "id=reg-submit",
+          "targets": [
+            [
+              "id=reg-submit",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "e987f934-5efc-4a79-a11e-d07a83509430",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=reg-success",
+          "targets": [
+            [
+              "id=reg-success",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "61baee4a-abc0-4a74-9a85-21e35e6b83a5",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=reg-success",
+          "targets": [
+            [
+              "id=reg-success",
+              "id"
+            ]
+          ],
+          "value": "Registration successful! Go to login"
+        }
+      ]
+    },
+    {
+      "id": "8af9a0ac-1497-4a60-a172-f7f769cdf5aa",
+      "name": "FT-002 Registration rejects weak password",
+      "commands": [
+        {
+          "id": "7ffd2a97-6f70-436f-a85b-28cd25dca333",
+          "comment": "",
+          "command": "open",
+          "target": "/register",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "88fa3e13-029c-4eac-8756-a980320c49d1",
+          "comment": "",
+          "command": "type",
+          "target": "id=reg-name",
+          "targets": [
+            [
+              "id=reg-name",
+              "id"
+            ]
+          ],
+          "value": "Test User"
+        },
+        {
+          "id": "76eaa04d-05bd-4183-a27d-176fdd7d49db",
+          "comment": "",
+          "command": "type",
+          "target": "id=reg-email",
+          "targets": [
+            [
+              "id=reg-email",
+              "id"
+            ]
+          ],
+          "value": "weak@example.com"
+        },
+        {
+          "id": "0349179b-2458-4021-9427-5866b91e9461",
+          "comment": "",
+          "command": "type",
+          "target": "id=reg-password",
+          "targets": [
+            [
+              "id=reg-password",
+              "id"
+            ]
+          ],
+          "value": "weak"
+        },
+        {
+          "id": "12020061-2fc6-4d06-9a5c-50f00d2aba73",
+          "comment": "",
+          "command": "type",
+          "target": "id=reg-confirm",
+          "targets": [
+            [
+              "id=reg-confirm",
+              "id"
+            ]
+          ],
+          "value": "weak"
+        },
+        {
+          "id": "448f50b4-c9c5-49d1-8602-9f6acd7d3f17",
+          "comment": "",
+          "command": "click",
+          "target": "id=reg-submit",
+          "targets": [
+            [
+              "id=reg-submit",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "3cc06a54-54b2-4889-9eaf-9d286c39f76c",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=err-reg-password",
+          "targets": [
+            [
+              "id=err-reg-password",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "dfac6345-8b9c-41a3-99e6-48e7e53eab5e",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=err-reg-password",
+          "targets": [
+            [
+              "id=err-reg-password",
+              "id"
+            ]
+          ],
+          "value": "Weak password: use 8+ characters with upper case, lower case and a number"
+        }
+      ]
+    },
+    {
+      "id": "33d5d25a-4df4-4552-a9ba-1eb05be137f9",
+      "name": "FT-003 Search and filter products",
+      "commands": [
+        {
+          "id": "018b6e6d-85cb-4e9c-b376-97430f2c479d",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b927d8b6-968a-4657-9919-b6876c7aca2b",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c7c79829-d26e-4031-b7fd-a88dae992e16",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=.product-card",
+          "targets": [
+            [
+              "css=.product-card",
+              "css"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "3a243873-ac7e-4c3f-a308-74b9d30da65b",
+          "comment": "",
+          "command": "type",
+          "target": "id=search-input",
+          "targets": [
+            [
+              "id=search-input",
+              "id"
+            ]
+          ],
+          "value": "watch"
+        },
+        {
+          "id": "76b4113d-01b2-4861-814f-44dc716c4ce1",
+          "comment": "",
+          "command": "click",
+          "target": "id=search-btn",
+          "targets": [
+            [
+              "id=search-btn",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "fa64df7d-9147-45be-ac6d-a81b36d0e96c",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3a4a6872-4fe9-402f-af6d-30c4d3466e0f",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.product-name",
+          "targets": [
+            [
+              "css=.product-name",
+              "css"
+            ]
+          ],
+          "value": "Smart Watch"
+        },
+        {
+          "id": "cb1daf54-aecd-4d85-903a-917bc3be9822",
+          "comment": "",
+          "command": "type",
+          "target": "id=search-input",
+          "targets": [
+            [
+              "id=search-input",
+              "id"
+            ]
+          ],
+          "value": "zzzz"
+        },
+        {
+          "id": "9242d91d-cde8-4add-84b0-d5daacb72f9f",
+          "comment": "",
+          "command": "click",
+          "target": "id=search-btn",
+          "targets": [
+            [
+              "id=search-btn",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "45ab664d-a2a6-4bb6-9490-75a969676e8f",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=no-results",
+          "targets": [
+            [
+              "id=no-results",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "2173838e-ecba-4e7d-af3f-59d160ab4f4b",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=no-results",
+          "targets": [
+            [
+              "id=no-results",
+              "id"
+            ]
+          ],
+          "value": "No products found"
+        },
+        {
+          "id": "11f76fbc-7e86-4aed-8388-a8e28757953a",
+          "comment": "",
+          "command": "type",
+          "target": "id=search-input",
+          "targets": [
+            [
+              "id=search-input",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "87c47fd0-f20b-435b-abb5-36cd3dd9f27a",
+          "comment": "",
+          "command": "click",
+          "target": "id=search-btn",
+          "targets": [
+            [
+              "id=search-btn",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "4115815e-09b9-4736-972f-5c5b59e19554",
+          "comment": "",
+          "command": "select",
+          "target": "id=category-select",
+          "targets": [
+            [
+              "id=category-select",
+              "id"
+            ]
+          ],
+          "value": "label=Books"
+        },
+        {
+          "id": "216940a7-a895-4c61-bbc5-c8b30b82dab0",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "02fdbd47-6af6-4ab6-8b13-6d3c9c528f39",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.product-name",
+          "targets": [
+            [
+              "css=.product-name",
+              "css"
+            ]
+          ],
+          "value": "JavaScript Basics"
+        }
+      ]
+    },
+    {
+      "id": "fdf22eb9-8750-4962-aa98-a41c4a0836b3",
+      "name": "FT-004 Cart: add, update quantity, remove",
+      "commands": [
+        {
+          "id": "7ab2d124-33ab-4531-ae5d-66be9db5a6bf",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eeaa9650-a3fc-4c97-95b3-0f8b6a193331",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "884205a4-a219-4bfd-b4d2-05d60b30ace3",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-email",
+          "targets": [
+            [
+              "id=login-email",
+              "id"
+            ]
+          ],
+          "value": "demo@shop.com"
+        },
+        {
+          "id": "7a418e20-6c7a-428b-9c3a-219d905adc3c",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-password",
+          "targets": [
+            [
+              "id=login-password",
+              "id"
+            ]
+          ],
+          "value": "Demo@123"
+        },
+        {
+          "id": "2d5ad147-4aad-4558-a73c-661a2d22b729",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-submit",
+          "targets": [
+            [
+              "id=login-submit",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "88b6afa2-ecf4-45ac-bc2a-1c0cded4edf2",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=user-email",
+          "targets": [
+            [
+              "id=user-email",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "31b17d21-6244-40d4-8ac5-5414449d67c4",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=user-email",
+          "targets": [
+            [
+              "id=user-email",
+              "id"
+            ]
+          ],
+          "value": "demo@shop.com"
+        },
+        {
+          "id": "8701486c-b198-4248-afc2-956c133e618f",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "81b1a188-eb20-4368-b10b-c8b7801c8a42",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=add-to-cart-5",
+          "targets": [
+            [
+              "id=add-to-cart-5",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "ddef83f2-a521-4467-9a50-a2cf8b392f10",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-to-cart-5",
+          "targets": [
+            [
+              "id=add-to-cart-5",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "577005d0-33a8-4289-82be-c3c1b24a8c3b",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=message",
+          "targets": [
+            [
+              "id=message",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "993f9480-0dc0-41c3-9a37-712806ae4d24",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=message",
+          "targets": [
+            [
+              "id=message",
+              "id"
+            ]
+          ],
+          "value": "JavaScript Basics added to cart"
+        },
+        {
+          "id": "b9655d40-0463-4852-9779-1d1ed6fbc10c",
+          "comment": "",
+          "command": "open",
+          "target": "/cart",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b4dcef1f-42d2-48ca-a05f-199fc5a14b45",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=qty-5",
+          "targets": [
+            [
+              "id=qty-5",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "68ee6844-b2cb-4eea-a939-5bf2f5c0109d",
+          "comment": "",
+          "command": "click",
+          "target": "id=inc-5",
+          "targets": [
+            [
+              "id=inc-5",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "a2cc590b-b170-41f5-b0f5-4edb83047f47",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e59fbcb2-cf84-4d9f-8fc4-b9c754c296da",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=qty-5",
+          "targets": [
+            [
+              "id=qty-5",
+              "id"
+            ]
+          ],
+          "value": "2"
+        },
+        {
+          "id": "105f02f7-aebc-477a-a164-5af36d714e9a",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=line-total-5",
+          "targets": [
+            [
+              "id=line-total-5",
+              "id"
+            ]
+          ],
+          "value": "₹998.00"
+        },
+        {
+          "id": "ecb2e5c8-5099-4ae5-bc0b-434b6deb6b90",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=shipping",
+          "targets": [
+            [
+              "id=shipping",
+              "id"
+            ]
+          ],
+          "value": "₹50.00"
+        },
+        {
+          "id": "8f23c791-ea3d-4245-820f-3ef18e1c7c84",
+          "comment": "",
+          "command": "click",
+          "target": "id=remove-5",
+          "targets": [
+            [
+              "id=remove-5",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "660f7e6b-29fd-436a-a885-6df3d6c16214",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=cart-empty",
+          "targets": [
+            [
+              "id=cart-empty",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        }
+      ]
+    },
+    {
+      "id": "7ef68d04-75ba-442f-88fa-fc773a18e1a7",
+      "name": "FT-005 Coupon codes",
+      "commands": [
+        {
+          "id": "7ab2d124-33ab-4531-ae5d-66be9db5a6bf",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eeaa9650-a3fc-4c97-95b3-0f8b6a193331",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "884205a4-a219-4bfd-b4d2-05d60b30ace3",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-email",
+          "targets": [
+            [
+              "id=login-email",
+              "id"
+            ]
+          ],
+          "value": "demo@shop.com"
+        },
+        {
+          "id": "7a418e20-6c7a-428b-9c3a-219d905adc3c",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-password",
+          "targets": [
+            [
+              "id=login-password",
+              "id"
+            ]
+          ],
+          "value": "Demo@123"
+        },
+        {
+          "id": "2d5ad147-4aad-4558-a73c-661a2d22b729",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-submit",
+          "targets": [
+            [
+              "id=login-submit",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "88b6afa2-ecf4-45ac-bc2a-1c0cded4edf2",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=user-email",
+          "targets": [
+            [
+              "id=user-email",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "31b17d21-6244-40d4-8ac5-5414449d67c4",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=user-email",
+          "targets": [
+            [
+              "id=user-email",
+              "id"
+            ]
+          ],
+          "value": "demo@shop.com"
+        },
+        {
+          "id": "2a8f05e8-44d5-4a17-81be-d1ca44360555",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "785f787c-a5ba-4843-8390-d90e792ddddf",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=add-to-cart-2",
+          "targets": [
+            [
+              "id=add-to-cart-2",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "4ce03d79-a44c-45a4-94c9-2a195f1c8786",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-to-cart-2",
+          "targets": [
+            [
+              "id=add-to-cart-2",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "2f9d489d-5798-4d0b-bca2-2b73a2757998",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=message",
+          "targets": [
+            [
+              "id=message",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "bdf8c515-b869-4867-a6cb-24d283862d9e",
+          "comment": "",
+          "command": "open",
+          "target": "/cart",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6127d918-f21a-4690-a3cc-cccc7eb62fc9",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=coupon-input",
+          "targets": [
+            [
+              "id=coupon-input",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "a4001628-c866-43de-ae88-f2a5d0d955d7",
+          "comment": "",
+          "command": "type",
+          "target": "id=coupon-input",
+          "targets": [
+            [
+              "id=coupon-input",
+              "id"
+            ]
+          ],
+          "value": "FAKE99"
+        },
+        {
+          "id": "8913b05f-8af6-4220-81ca-853ef67dbad5",
+          "comment": "",
+          "command": "click",
+          "target": "id=apply-coupon",
+          "targets": [
+            [
+              "id=apply-coupon",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "844a1f9d-805c-4853-b026-1d0b7f159ca2",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=coupon-message",
+          "targets": [
+            [
+              "id=coupon-message",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "5e276826-ade9-448b-8a56-019e06506bb3",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=coupon-message",
+          "targets": [
+            [
+              "id=coupon-message",
+              "id"
+            ]
+          ],
+          "value": "Invalid coupon code"
+        },
+        {
+          "id": "f7687387-d759-44c8-b5d9-58e96bf6d0a0",
+          "comment": "",
+          "command": "type",
+          "target": "id=coupon-input",
+          "targets": [
+            [
+              "id=coupon-input",
+              "id"
+            ]
+          ],
+          "value": "SAVE10"
+        },
+        {
+          "id": "498d3028-764e-4882-a1ce-c36043e68d31",
+          "comment": "",
+          "command": "click",
+          "target": "id=apply-coupon",
+          "targets": [
+            [
+              "id=apply-coupon",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "46aaf91b-8418-4e0b-b1ed-b357f76f4268",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7ce889d4-9c20-4b99-a9a2-4cd809172c58",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=coupon-message",
+          "targets": [
+            [
+              "id=coupon-message",
+              "id"
+            ]
+          ],
+          "value": "Coupon SAVE10 applied! You saved Rs.399.90"
+        },
+        {
+          "id": "d332ba98-d18c-4d3f-b2e5-b725997e8e24",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=grand-total",
+          "targets": [
+            [
+              "id=grand-total",
+              "id"
+            ]
+          ],
+          "value": "₹3,599.10"
+        },
+        {
+          "id": "82fb0762-a441-4530-8dd2-f1ccda4a96f7",
+          "comment": "",
+          "command": "click",
+          "target": "id=remove-2",
+          "targets": [
+            [
+              "id=remove-2",
+              "id"
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "9a4fb568-f9d2-4ef1-80f8-9ff6d83a8441",
+      "name": "FT-006 Checkout validation and order history",
+      "commands": [
+        {
+          "id": "7ab2d124-33ab-4531-ae5d-66be9db5a6bf",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eeaa9650-a3fc-4c97-95b3-0f8b6a193331",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "884205a4-a219-4bfd-b4d2-05d60b30ace3",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-email",
+          "targets": [
+            [
+              "id=login-email",
+              "id"
+            ]
+          ],
+          "value": "demo@shop.com"
+        },
+        {
+          "id": "7a418e20-6c7a-428b-9c3a-219d905adc3c",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-password",
+          "targets": [
+            [
+              "id=login-password",
+              "id"
+            ]
+          ],
+          "value": "Demo@123"
+        },
+        {
+          "id": "2d5ad147-4aad-4558-a73c-661a2d22b729",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-submit",
+          "targets": [
+            [
+              "id=login-submit",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "88b6afa2-ecf4-45ac-bc2a-1c0cded4edf2",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=user-email",
+          "targets": [
+            [
+              "id=user-email",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "31b17d21-6244-40d4-8ac5-5414449d67c4",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=user-email",
+          "targets": [
+            [
+              "id=user-email",
+              "id"
+            ]
+          ],
+          "value": "demo@shop.com"
+        },
+        {
+          "id": "091030af-5d6a-486b-bc9b-701db672d12d",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9772b607-ae60-4224-9a26-fc74532afc28",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=add-to-cart-3",
+          "targets": [
+            [
+              "id=add-to-cart-3",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "562d3089-394d-42b5-adba-b69e0f71f27a",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-to-cart-3",
+          "targets": [
+            [
+              "id=add-to-cart-3",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "892c65bf-8c39-4ca2-94bf-3b73d97f0cf6",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=message",
+          "targets": [
+            [
+              "id=message",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "9b0b13c4-8eef-41a0-aaaa-e94aff184135",
+          "comment": "",
+          "command": "open",
+          "target": "/checkout",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f4e35f08-310b-4398-8254-2ad06d6dda9a",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=place-order",
+          "targets": [
+            [
+              "id=place-order",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "4f4b14a7-5e1f-4c26-b424-d6e62209f526",
+          "comment": "",
+          "command": "click",
+          "target": "id=place-order",
+          "targets": [
+            [
+              "id=place-order",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "d426ae3d-4310-4986-9483-266514736c8f",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=err-ship-name",
+          "targets": [
+            [
+              "id=err-ship-name",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "7fa725a9-f9be-456c-91b8-1319faa3ffa4",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=err-ship-name",
+          "targets": [
+            [
+              "id=err-ship-name",
+              "id"
+            ]
+          ],
+          "value": "Full name is required"
+        },
+        {
+          "id": "ae66a245-d7f8-483c-87fe-94bf0e66b93a",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=err-ship-pincode",
+          "targets": [
+            [
+              "id=err-ship-pincode",
+              "id"
+            ]
+          ],
+          "value": "Pincode is required"
+        },
+        {
+          "id": "ad155132-39cf-4669-a07a-871d2316a2c4",
+          "comment": "",
+          "command": "type",
+          "target": "id=ship-name",
+          "targets": [
+            [
+              "id=ship-name",
+              "id"
+            ]
+          ],
+          "value": "Pushkar Adkar"
+        },
+        {
+          "id": "b9c04b28-e2bb-442b-aaec-b1512cb4f9f9",
+          "comment": "",
+          "command": "type",
+          "target": "id=ship-address",
+          "targets": [
+            [
+              "id=ship-address",
+              "id"
+            ]
+          ],
+          "value": "12, Karve Road"
+        },
+        {
+          "id": "d2788f16-673a-4c8d-8d96-920be09d3a2e",
+          "comment": "",
+          "command": "type",
+          "target": "id=ship-city",
+          "targets": [
+            [
+              "id=ship-city",
+              "id"
+            ]
+          ],
+          "value": "Pune"
+        },
+        {
+          "id": "e8bbfa54-0654-4225-ba83-3635b0957141",
+          "comment": "",
+          "command": "type",
+          "target": "id=ship-pincode",
+          "targets": [
+            [
+              "id=ship-pincode",
+              "id"
+            ]
+          ],
+          "value": "411058"
+        },
+        {
+          "id": "4ddeab00-6fc2-4428-aa63-3e2454eee553",
+          "comment": "",
+          "command": "type",
+          "target": "id=ship-phone",
+          "targets": [
+            [
+              "id=ship-phone",
+              "id"
+            ]
+          ],
+          "value": "9876543210"
+        },
+        {
+          "id": "4ed225df-3f83-4f09-bc53-444bb7de21ac",
+          "comment": "",
+          "command": "click",
+          "target": "id=place-order",
+          "targets": [
+            [
+              "id=place-order",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "c419fafc-8525-4d10-acdd-2135f89fcbef",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=order-success",
+          "targets": [
+            [
+              "id=order-success",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "0149f8ba-e94b-4a22-8835-534eac89aae7",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.order-row",
+          "targets": [
+            [
+              "css=.order-row",
+              "css"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "af25fa1b-0584-4c86-8b14-25637782844b",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.order-row li",
+          "targets": [
+            [
+              "css=.order-row li",
+              "css"
+            ]
+          ],
+          "value": "Bluetooth Speaker x 1 - ₹1,799.00"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "04ed3150-c5a9-4ab5-b373-11961fc9723f",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "5bc81352-3c50-4c68-9fa5-5c3fa785a0bf",
+        "8af9a0ac-1497-4a60-a172-f7f769cdf5aa",
+        "33d5d25a-4df4-4552-a9ba-1eb05be137f9",
+        "fdf22eb9-8750-4962-aa98-a41c4a0836b3",
+        "7ef68d04-75ba-442f-88fa-fc773a18e1a7",
+        "9a4fb568-f9d2-4ef1-80f8-9ff6d83a8441"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost:3000/"
+  ],
+  "plugins": []
+}

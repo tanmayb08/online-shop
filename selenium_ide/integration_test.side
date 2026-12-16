@@ -1,0 +1,436 @@
+{
+  "id": "aaea1d20-a971-4533-9d89-259d87235171",
+  "version": "2.0",
+  "name": "Online Shopping - Integration Testing",
+  "url": "http://localhost:3000",
+  "tests": [
+    {
+      "id": "e796bf40-9587-45af-933a-75592e464d22",
+      "name": "ST-001 Login, add to cart and place order",
+      "commands": [
+        {
+          "id": "7ab2d124-33ab-4531-ae5d-66be9db5a6bf",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eeaa9650-a3fc-4c97-95b3-0f8b6a193331",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "884205a4-a219-4bfd-b4d2-05d60b30ace3",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-email",
+          "targets": [
+            [
+              "id=login-email",
+              "id"
+            ]
+          ],
+          "value": "demo@shop.com"
+        },
+        {
+          "id": "7a418e20-6c7a-428b-9c3a-219d905adc3c",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-password",
+          "targets": [
+            [
+              "id=login-password",
+              "id"
+            ]
+          ],
+          "value": "Demo@123"
+        },
+        {
+          "id": "2d5ad147-4aad-4558-a73c-661a2d22b729",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-submit",
+          "targets": [
+            [
+              "id=login-submit",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "88b6afa2-ecf4-45ac-bc2a-1c0cded4edf2",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=user-email",
+          "targets": [
+            [
+              "id=user-email",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "31b17d21-6244-40d4-8ac5-5414449d67c4",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=user-email",
+          "targets": [
+            [
+              "id=user-email",
+              "id"
+            ]
+          ],
+          "value": "demo@shop.com"
+        },
+        {
+          "id": "ce51e13d-d5b8-4208-9ae2-5c4b866929fa",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fa256950-6d84-4d6a-afa6-c33d856b76bb",
+          "comment": "",
+          "command": "type",
+          "target": "id=search-input",
+          "targets": [
+            [
+              "id=search-input",
+              "id"
+            ]
+          ],
+          "value": "headphones"
+        },
+        {
+          "id": "c919b27f-3ac2-41c7-a98c-3fc84396ea92",
+          "comment": "",
+          "command": "click",
+          "target": "id=search-btn",
+          "targets": [
+            [
+              "id=search-btn",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "76c3685d-0fa6-4ee9-9c66-033526be75b4",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "096c2886-c1bc-4ffd-adda-b0e849068997",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.product-name",
+          "targets": [
+            [
+              "css=.product-name",
+              "css"
+            ]
+          ],
+          "value": "Wireless Headphones"
+        },
+        {
+          "id": "d2378725-2708-4505-8776-7e0dbb176045",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-to-cart-1",
+          "targets": [
+            [
+              "id=add-to-cart-1",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "67d9e00c-57ed-415c-8264-8dbdef34d430",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=message",
+          "targets": [
+            [
+              "id=message",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "40c56924-9679-4b0c-bc03-aa4e760f09a0",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=message",
+          "targets": [
+            [
+              "id=message",
+              "id"
+            ]
+          ],
+          "value": "Wireless Headphones added to cart"
+        },
+        {
+          "id": "9fb8d718-c43a-438e-bdc0-2f3d5484e8f7",
+          "comment": "",
+          "command": "open",
+          "target": "/cart",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bd25847c-cf5d-4f5a-ad38-d5286361ae5d",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=cart-table",
+          "targets": [
+            [
+              "id=cart-table",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "222807b9-5979-4b4a-8f74-4c0b9c546ea6",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=qty-1",
+          "targets": [
+            [
+              "id=qty-1",
+              "id"
+            ]
+          ],
+          "value": "1"
+        },
+        {
+          "id": "9f9a7daa-87a5-468c-8c7f-242dc449bab0",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=shipping",
+          "targets": [
+            [
+              "id=shipping",
+              "id"
+            ]
+          ],
+          "value": "FREE"
+        },
+        {
+          "id": "e671c6c7-82a9-4eb2-8f14-25e4e8d536e5",
+          "comment": "",
+          "command": "click",
+          "target": "id=checkout-btn",
+          "targets": [
+            [
+              "id=checkout-btn",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "ac1c2855-ee9d-4927-a778-6c09b8454d42",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=ship-name",
+          "targets": [
+            [
+              "id=ship-name",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "ad155132-39cf-4669-a07a-871d2316a2c4",
+          "comment": "",
+          "command": "type",
+          "target": "id=ship-name",
+          "targets": [
+            [
+              "id=ship-name",
+              "id"
+            ]
+          ],
+          "value": "Pushkar Adkar"
+        },
+        {
+          "id": "b9c04b28-e2bb-442b-aaec-b1512cb4f9f9",
+          "comment": "",
+          "command": "type",
+          "target": "id=ship-address",
+          "targets": [
+            [
+              "id=ship-address",
+              "id"
+            ]
+          ],
+          "value": "12, Karve Road"
+        },
+        {
+          "id": "d2788f16-673a-4c8d-8d96-920be09d3a2e",
+          "comment": "",
+          "command": "type",
+          "target": "id=ship-city",
+          "targets": [
+            [
+              "id=ship-city",
+              "id"
+            ]
+          ],
+          "value": "Pune"
+        },
+        {
+          "id": "e8bbfa54-0654-4225-ba83-3635b0957141",
+          "comment": "",
+          "command": "type",
+          "target": "id=ship-pincode",
+          "targets": [
+            [
+              "id=ship-pincode",
+              "id"
+            ]
+          ],
+          "value": "411058"
+        },
+        {
+          "id": "4ddeab00-6fc2-4428-aa63-3e2454eee553",
+          "comment": "",
+          "command": "type",
+          "target": "id=ship-phone",
+          "targets": [
+            [
+              "id=ship-phone",
+              "id"
+            ]
+          ],
+          "value": "9876543210"
+        },
+        {
+          "id": "17898fa9-efcb-4027-88dc-474ca46936d2",
+          "comment": "",
+          "command": "click",
+          "target": "id=place-order",
+          "targets": [
+            [
+              "id=place-order",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "806e2f3d-659a-49a2-a5ef-2d3face3cdb5",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=order-success",
+          "targets": [
+            [
+              "id=order-success",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "84e9512a-7ec9-4d4d-9194-5a0cccc9c9e0",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.order-row",
+          "targets": [
+            [
+              "css=.order-row",
+              "css"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "118d0dc3-2bfe-47c6-b156-3e34e1dbe459",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.order-row li",
+          "targets": [
+            [
+              "css=.order-row li",
+              "css"
+            ]
+          ],
+          "value": "Wireless Headphones x 1 - ₹2,499.00"
+        }
+      ]
+    },
+    {
+      "id": "a34e20ca-4bf1-43f0-ac6b-fc72f63dbc73",
+      "name": "ST-001a Cart is empty after order",
+      "commands": [
+        {
+          "id": "c1c110b2-1233-429c-b1ab-a493fcb46824",
+          "comment": "",
+          "command": "open",
+          "target": "/cart",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dca424d3-ab2f-4897-b405-a535bcf48de7",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=cart-empty",
+          "targets": [
+            [
+              "id=cart-empty",
+              "id"
+            ]
+          ],
+          "value": "5000"
+        },
+        {
+          "id": "2d22b58e-01e5-4a14-80dc-09a5ae646c17",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=cart-count",
+          "targets": [
+            [
+              "id=cart-count",
+              "id"
+            ]
+          ],
+          "value": "0"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "024bd6bd-831a-4cb4-b9f2-eff22636e20b",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "e796bf40-9587-45af-933a-75592e464d22",
+        "a34e20ca-4bf1-43f0-ac6b-fc72f63dbc73"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost:3000/"
+  ],
+  "plugins": []
+}
